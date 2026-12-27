@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urbix backups: copias de seguridad de Urbix</title>
+<meta name="description" content="Herramienta interna que guarda cada día una copia cifrada de Urbix en Google Drive.">
+<meta name="theme-color" content="#0E1726">
+<link rel="icon" href="isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Manrope:wght@400;600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="barra">
+  <a class="marca" href="./"><img src="isotipo.png" alt="" width="32" height="32">Urbix backups</a>
+  <a href="privacidad.html">Privacidad</a>
+</header>
+<main id="contenido">
+<div class="apertura">
+  <h1>Una copia de Urbix por día, cifrada y en Google Drive</h1>
+  <p>Urbix backups es la herramienta interna que guarda las copias de seguridad de <strong>Urbix</strong>, el sistema de gestión para inmobiliarias. La usa solo quien administra Urbix.</p>
+</div>
+<figure class="dias">
+  <div class="tira" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i><i style="--n:13"></i><i style="--n:14"></i><i style="--n:15"></i><i style="--n:16"></i><i style="--n:17"></i><i style="--n:18"></i><i style="--n:19"></i><i style="--n:20"></i><i style="--n:21"></i><i style="--n:22"></i><i style="--n:23"></i><i style="--n:24"></i><i style="--n:25"></i><i style="--n:26"></i><i style="--n:27"></i><i style="--n:28"></i><i style="--n:29"></i><i style="--n:30"></i></div>
+  <figcaption><span><strong>Hoy</strong> entra una copia nueva</span><span>A los <strong>30&nbsp;días</strong> se borra la más vieja</span></figcaption>
+</figure>
+<div class="detalle">
+  <section><h2>Qué hace</h2><div>
+    <p>Todos los días copia la base de datos y los archivos de Urbix, los cifra y sube un único archivo a la carpeta <strong translate="no">Urbix-backups</strong> del Drive de quien administra el sistema.</p>
+    <p>Después borra las copias que cumplieron 30&nbsp;días y prueba que la nueva se pueda restaurar.</p>
+  </div></section>
+  <section><h2>Qué permiso pide</h2><div>
+    <p>Solo el de los archivos que crea la propia herramienta. <strong>No puede ver ni tocar el resto de tu Drive.</strong></p>
+    <p>Los detalles están en la <a href="privacidad.html">Política de privacidad</a>.</p>
+  </div></section>
+  <section><h2>Quién puede abrir las copias</h2><div>
+    <p>Quien tenga la clave de cifrado, que se guarda aparte. Google recibe un archivo que no puede leer.</p>
+  </div></section>
+</div>
+</main>
+<footer>
+  <span>© 2026 Urbix. Hecho en Argentina.</span>
+  <a href="privacidad.html">Política de privacidad</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+/* Nocturno (docs/diseno.md), en una página estática. */
+:root { --noche:#0E1726; --borde:#24334F; --marfil:#EFE9DC; --niebla:#9FB0C8; --laton:#E0B65A; --acero:#7FA9CC; --apagada:#22304A; --serif:'Fraunces',Georgia,serif; color-scheme:dark; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; background:var(--noche); }
+body { max-width:1100px; margin:0 auto; padding:0 40px; font:400 17px/1.65 'Manrope',system-ui,sans-serif; color:var(--niebla); font-variant-numeric:tabular-nums; }
+.saltar { position:absolute; left:-999px; }
+.saltar:focus { left:16px; top:16px; padding:10px 14px; background:var(--laton); color:#1A1405; }
+.barra > a:last-child { padding:10px 0; }
+.marca img { margin-left:-8px; object-fit:contain; }
+.barra { display:flex; align-items:center; justify-content:space-between; height:76px; }
+.marca { display:flex; align-items:center; gap:10px; min-height:44px; font:500 21px/1 var(--serif); color:var(--marfil); text-decoration:none; }
+h1,h2 { font-family:var(--serif); font-weight:400; color:var(--marfil); letter-spacing:-.015em; text-wrap:balance; }
+h1 { max-width:19ch; font-size:clamp(36px,5.4vw,60px); line-height:1.08; }
+h2 { font-size:25px; line-height:1.25; }
+strong { font-weight:600; color:var(--marfil); }
+p, li, figcaption span { text-wrap:pretty; }
+a { color:var(--acero); text-underline-offset:3px; transition:color .12s ease; }
+a:focus-visible { outline:2px solid var(--laton); outline-offset:4px; border-radius:2px; }
+.apertura { padding:64px 0 0; }
+.apertura p { margin-top:20px; max-width:58ch; }
+
+/* Las 30 copias: cada barra es un día. La más vieja se apaga cuando entra la nueva. */
+.dias { margin:72px 0 0; }
+.tira { display:grid; grid-template-columns:repeat(31,minmax(0,1fr)); gap:clamp(3px,.8vw,9px); align-items:end; height:120px; border-bottom:1px solid var(--borde); }
+.tira i { height:88px; border-radius:2px 2px 0 0; background:var(--laton); opacity:calc(1 - var(--n) * .025); }
+.tira i:first-child { height:120px; opacity:1; transform-origin:bottom; animation:entra .6s cubic-bezier(.23,1,.32,1) .2s both; }
+.tira i:last-child { background:var(--apagada); opacity:1; }
+.dias figcaption { display:flex; justify-content:space-between; gap:24px; margin-top:14px; font-size:14px; line-height:1.45; }
+.dias figcaption span:last-child { text-align:right; }
+@keyframes entra { from { opacity:0; transform:scaleY(.3); } }
+
+.detalle { margin-top:80px; border-top:1px solid var(--borde); }
+.detalle section { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.7fr); gap:16px 64px; padding:36px 0; border-bottom:1px solid var(--borde); }
+.detalle p + p, .detalle ul + p { margin-top:12px; }
+.detalle ul { padding-left:20px; }
+.detalle li + li { margin-top:6px; }
+.detalle li::marker { color:var(--laton); }
+footer { display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; padding:32px 0 44px; font-size:14px; }
+footer a { padding:10px 0; }
+@media (hover:hover) and (pointer:fine) { a:hover { color:var(--marfil); } }
+@media (max-width:760px) {
+  body { padding:0 20px; font-size:16px; }
+  .apertura { padding-top:32px; }
+  .dias { margin-top:48px; }
+  .dias figcaption span { text-wrap:balance; }
+  .tira { height:92px; } .tira i { height:66px; } .tira i:first-child { height:92px; }
+  .detalle { margin-top:56px; }
+  .detalle section { grid-template-columns:minmax(0,1fr); padding:28px 0; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .tira i:first-child { animation:none; } }
